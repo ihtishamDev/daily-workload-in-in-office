@@ -1,0 +1,13 @@
+fastapi
+
+uvicorn
+
+mysql-connector-python
+
+pandas
+
+python-docx
+
+reportlab
+
+openpyxl
