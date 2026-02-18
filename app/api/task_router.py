@@ -23,24 +23,42 @@ from app.servies.task_servics import (
     delete_task_by_id,
     update_task_by_id
 )
+from fastapi import HTTPException
+import traceback
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
 @router.post("/add", response_model=TaskResponse)
 def create_task(task: TaskCreate):
-    return add_task(task)
+    try:
+        return add_task(task)
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=str(e))
 
 @router.get("/all")    
 def get_tasks():
-    return get_all_tasks()
+    try:
+        return get_all_tasks()
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=str(e))
 
 @router.delete("/{task_id}")
 def delete_task(task_id: int):
-    return delete_task_by_id(task_id)
+    try:
+        return delete_task_by_id(task_id)
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=str(e))
 
 @router.put("/{task_id}")
 def update_task(task_id: int, updated_task: TaskCreate):
-    return update_task_by_id(task_id, updated_task)
+    try:
+        return update_task_by_id(task_id, updated_task)
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=str(e))
 
 
 # =========================================================
